@@ -13,7 +13,7 @@
 
 When a client's network is sealed off, nothing can be downloaded later. Whatever they need has to be in the box, and it has to work the first time. I look after that whole journey, from a Git commit to a running product: pipelines, security scanning, images, databases, installers and recovery.
 
-Here's what changed in my first year:
+Here's what changed:
 
 | | Before | Now |
 |---|---|---|
