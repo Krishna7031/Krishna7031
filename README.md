@@ -1,58 +1,88 @@
-# **SAI KRISHNA**   
-### DevOps Engineer | Cloud Architect
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Sai Krishna, DevOps and DevSecOps engineer. I ship software to places the internet doesn't reach.">
+</picture>
 
-*I build reliable, secure infrastructure that scales.*
+<p align="center">
+  <a href="https://www.linkedin.com/in/sai-krishna70310"><b>LinkedIn</b></a> ·
+  <a href="https://www.linkedin.com/in/sai-krishna70310/recent-activity/articles/"><b>Newsletter</b></a> ·
+  <a href="mailto:krishna70310@gmail.com"><b>Email</b></a>
+</p>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sai-krishna70310)
-[![GitHub](https://img.shields.io/badge/GitHub-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/krishna7031)
-[![Gmail](https://img.shields.io/badge/Gmail-%23EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:krishna70310@gmail.com)
+At TechBridge, I rebuilt how security products are built, scanned and delivered to sites with **no `docker pull`, no `apt update` and no quick hotfix**. Whatever leaves the building has to work the first time.
 
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/impact-dark.svg">
+  <img src="assets/impact-light.svg" width="100%" alt="Build, scan and package in under 30 minutes, was 4 to 5 hours without scans. Product packages of 400 to 600 MB, was 2.5 to 3 GB. One CD pipeline for every product, was 90+ Jenkinsfiles. One script for offline installs, was 7 manual stages. 15 to 20 minutes to rebuild Jenkins, was 4 to 6 hours by hand.">
+</picture>
 
----
+<details>
+<summary><b>How I got those numbers</b></summary>
+<br>
 
-##  About Me
+| Result | What changed |
+|---|---|
+| **Faster builds** | Moved builds off a hand-kept VM and into Docker, ran scans in parallel, and skipped services that hadn't changed |
+| **Smaller packages** | Replaced one oversized base image with multi-stage builds on slim and Alpine images |
+| **Fewer pipelines** | Moved each product into one repository, with one CI per product and one CD shared by all |
+| **Simpler installs** | Shipped prebuilt images with a guided installer that checks the server first and is safe to re-run |
+| **Fast recovery** | Automated daily backups to a second server, with a one-command rebuild |
 
-I'm a **DevOps Engineer** passionate about **automation, security, and scalability**. I love solving infrastructure challenges and helping teams deploy with confidence.
+</details>
 
-My approach is simple: **automate everything, secure by default, and keep systems running 24/7**.
+## How it ships
 
-I'm constantly learning, building, and sharing knowledge. Check out my repositories to see what I've been working on — they're fully documented and production-ready.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
+  <img src="assets/flow-light.svg" width="100%" alt="Commit to one repository per product. Scan secrets, images, code and runtime. Package in Docker through one shared CD. Cross the air gap. Install with one script and no internet.">
+</picture>
 
----
+- **Security in the pipeline.** Gitleaks, Trivy, SonarQube and OWASP ZAP feed one PDF report, a Teams summary and an AI-ready fix list. If a scanner breaks, the build says so.
+- **Databases built for failure.** PostgreSQL in Docker, active-passive and active-active, with failover and split-brain recovery tested and written down.
+- **A platform that looks after itself.** 11 Jenkins agents that restart on their own, with Jenkins and SonarQube locked behind Nginx.
+- **Standards people follow.** One repository structure for every product, a containerized development guide, and a design for encrypted secrets.
 
-## 🎯 What I Bring
+**Next:** one installer for every product, driven by a single site file, with a setup guide that fits on one page.
 
-✅ **Production-Grade Infrastructure** — Designed for scale, reliability, and security  
-✅ **Full Automation** — From infrastructure to deployments  
-✅ **Best Practices** — IaC, GitOps, security-first mindset  
-✅ **Problem Solver** — I turn messy infrastructure into elegant systems  
+## Open source
 
----
+<a href="https://github.com/Krishna7031/airgap-docker">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Krishna7031/airgap-docker/main/docs/assets/logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/Krishna7031/airgap-docker/main/docs/assets/logo.svg" width="460" alt="airgap-docker">
+  </picture>
+</a>
 
-## 🛠️ My Toolkit
+Install Docker CE on an offline Ubuntu server with one verified bundle and one command. Every file is checksummed, releases are GPG-signed, and a failed install rolls back.
 
-**Cloud:** AWS | GCP 
+[![tests](https://github.com/Krishna7031/airgap-docker/actions/workflows/test.yml/badge.svg)](https://github.com/Krishna7031/airgap-docker/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/Krishna7031/airgap-docker?label=release&color=0d9488)](https://github.com/Krishna7031/airgap-docker/releases)
 
-**Container Management:** Docker | Kubernetes | Helm 
+**[generalscaler-operator](https://github.com/Krishna7031/generalscaler-operator)** · A Kubernetes operator in Python that scales Deployments on Prometheus, Redis or Pub/Sub metrics.
 
-**Infrastructure:** Terraform | Ansible  
+## Writing
 
-**CI/CD:** Jenkins | GitHub Actions | ArgoCD  
+<a href="https://www.linkedin.com/in/sai-krishna70310/recent-activity/articles/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/newsletter-dark.svg">
+    <img src="assets/newsletter-light.svg" width="100%" alt="DevOps Unplugged, my LinkedIn newsletter on real infrastructure work">
+  </picture>
+</a>
 
-**Monitoring:** Prometheus | Grafana
+**Start with:** *PostgreSQL High Availability, Part I.* I built a two-node cluster, broke it on purpose, and learned why a standby database alone isn't enough.
 
-**Security:** SonarQube | Trivy 
+## Toolkit
 
-**Scripting:** Bash | Python | YAML  
+| Area | Tools |
+|---|---|
+| **Security** | Trivy · SonarQube · OWASP ZAP · Gitleaks |
+| **Delivery** | Jenkins · GitHub Actions · Argo CD · Bash · Python · Groovy |
+| **Containers** | Docker · BuildKit · Compose · Kubernetes · Helm |
+| **Infrastructure** | Linux · Nginx · Proxmox · AWS · GCP · Terraform · Ansible |
+| **Data and monitoring** | PostgreSQL · Prometheus · Grafana |
 
----
-
-## 💬 Let's Talk
-
-Interested in working together? I'd love to chat about your infrastructure needs.
-
-[![LinkedIn](https://img.shields.io/badge/Connect%20on%20LinkedIn-%230A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sai-krishna70310)
-[![Email](https://img.shields.io/badge/Email%20Me-%23EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:krishna70310@gmail.com)
-
-</div>
+<p align="center">
+  <br>
+  <b>Shipping somewhere the internet doesn't reach?</b><br>
+  <a href="https://www.linkedin.com/in/sai-krishna70310">Let's talk</a>
+</p>
