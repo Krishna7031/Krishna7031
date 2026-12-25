@@ -1,88 +1,109 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Sai Krishna, DevOps and DevSecOps engineer. I ship software to places the internet doesn't reach.">
-</picture>
+<h1 align="center">Hi, I'm Sai Krishna</h1>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/sai-krishna70310"><b>LinkedIn</b></a> ·
-  <a href="https://www.linkedin.com/in/sai-krishna70310/recent-activity/articles/"><b>Newsletter</b></a> ·
-  <a href="mailto:krishna70310@gmail.com"><b>Email</b></a>
+  <b>I ship security software to servers that will never touch the internet.</b><br/>
+  DevOps and DevSecOps engineer at TechBridge, India
 </p>
 
-At TechBridge, I rebuilt how security products are built, scanned and delivered to sites with **no `docker pull`, no `apt update` and no quick hotfix**. Whatever leaves the building has to work the first time.
+<p align="center">
+  <a href="https://www.linkedin.com/in/sai-krishna70310">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/sai-krishna70310/recent-activity/articles/">Newsletter</a> &nbsp;·&nbsp;
+  <a href="mailto:krishna70310@gmail.com">Email</a>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/impact-dark.svg">
-  <img src="assets/impact-light.svg" width="100%" alt="Build, scan and package in under 30 minutes, was 4 to 5 hours without scans. Product packages of 400 to 600 MB, was 2.5 to 3 GB. One CD pipeline for every product, was 90+ Jenkinsfiles. One script for offline installs, was 7 manual stages. 15 to 20 minutes to rebuild Jenkins, was 4 to 6 hours by hand.">
-</picture>
+When a client's network is sealed off, nothing can be downloaded later. Whatever they need has to be in the box, and it has to work the first time. I look after that whole journey, from a Git commit to a running product: pipelines, security scanning, images, databases, installers and recovery.
+
+Here's what changed in my first year:
+
+| | Before | Now |
+|---|---|---|
+| **Release build**<br/>~90% faster | 4–5 hours, unscanned | Under 30 minutes, four security scanners |
+| **Product package**<br/>~80% smaller | 2.5–3 GB | 400–600 MB |
+| **Jenkins recovery**<br/>over 90% faster | 4–6 hours by hand | 15–20 minutes, one command |
+| **Client install** | 7 manual stages | One offline script |
+| **Pipelines** | 90+ Jenkinsfiles | One CI per product, one shared CD |
+
+## How it fits together
+
+```mermaid
+flowchart TB
+    subgraph CI ["Jenkins CI, on 11 self-restarting agents"]
+        direction LR
+        A["One repository<br/>per product"] --> B["Multi-stage<br/>image builds"] --> C["Gitleaks, Trivy,<br/>SonarQube, ZAP"] --> R["PDF report,<br/>Teams alert"]
+    end
+    subgraph CD ["One shared CD for all products"]
+        direction LR
+        D["Collect images<br/>and config"] --> E["Offline package<br/>400–600 MB"]
+    end
+    subgraph SITE ["Client site, no internet"]
+        direction LR
+        F["Check the<br/>server"] --> G["Install Docker,<br/>load images"] --> H["Set up<br/>PostgreSQL"] --> I["Product<br/>running"]
+    end
+    CI --> CD --> SITE
+    classDef box fill:none,stroke:#8b949e
+    classDef group fill:none,stroke:#8b949e,stroke-dasharray:4
+    class A,B,C,R,D,F,G,H box
+    classDef key fill:none,stroke:#2f81f7,stroke-width:2px
+    class CI,CD,SITE group
+    class E,I key
+```
+
+## Problems I enjoyed solving
+
+### Cutting a 3 GB package to 500 MB
+Every service inherited one shared base image that carried the dependencies of all the others. Now each service has its own multi-stage build on a slim image, with cached layers and only the packages it needs at runtime. I also took the process manager out of the containers, because it kept them looking "healthy" after the app inside had crashed.
+
+> The biggest win came from deleting something, not adding it.
+
+### Installing where `apt` can't reach anything
+The installer turns its bundled packages into a temporary local repository, so dependencies resolve just as they would online. It supports Ubuntu, RHEL-compatible and Amazon Linux, and can set up a 2–4 node PostgreSQL cluster too.
+
+> It checks the whole server before it changes anything, and it's safe to run again. The engineer on site shouldn't have to be nervous.
+
+### PostgreSQL that survives losing a node
+I moved PostgreSQL from bare metal to Docker in two designs: active-passive with streaming replication, and active-active with AWS `pgactive`. Together they passed 59 documented checks. In the installer, a former primary refuses to start if another node has taken over.
+
+> Why not Patroni? With only two nodes, etcd loses quorum when one fails, so automatic failover isn't safe. I chose the simpler design on purpose.
+
+### A pipeline that can't pass by accident
+Four scanners cover secrets, images, source code and the running application, inside containers with CPU, memory and process limits. Each build ends in one PDF report and a prioritized fix list, so developers know where to start.
+
+> If a scanner breaks, the build is marked unstable. Missing results should never look like good news.
 
 <details>
-<summary><b>How I got those numbers</b></summary>
-<br>
+<summary><b>A few more: disaster recovery, privileged access, standards</b></summary>
 
-| Result | What changed |
-|---|---|
-| **Faster builds** | Moved builds off a hand-kept VM and into Docker, ran scans in parallel, and skipped services that hadn't changed |
-| **Smaller packages** | Replaced one oversized base image with multi-stage builds on slim and Alpine images |
-| **Fewer pipelines** | Moved each product into one repository, with one CI per product and one CD shared by all |
-| **Simpler installs** | Shipped prebuilt images with a guided installer that checks the server first and is safe to re-run |
-| **Fast recovery** | Automated daily backups to a second server, with a one-command rebuild |
+<br/>
+
+- **Disaster recovery.** Daily Jenkins backups, integrity-checked and copied to a second server every 6 hours. One script rebuilds everything from a fresh VM.
+- **Privileged access platform.** Packaged the web application, native SSH/RDP/VNC session proxy and custom extensions into one image, with PostgreSQL beside it.
+- **Networking.** Built bridge networking for all our products, replacing host networking.
+- **Standards.** Wrote the company's one-repository-per-product standard and a 16-chapter guide that takes developers from Linux VMs to Docker.
 
 </details>
 
-## How it ships
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
-  <img src="assets/flow-light.svg" width="100%" alt="Commit to one repository per product. Scan secrets, images, code and runtime. Package in Docker through one shared CD. Cross the air gap. Install with one script and no internet.">
-</picture>
-
-- **Security in the pipeline.** Gitleaks, Trivy, SonarQube and OWASP ZAP feed one PDF report, a Teams summary and an AI-ready fix list. If a scanner breaks, the build says so.
-- **Databases built for failure.** PostgreSQL in Docker, active-passive and active-active, with failover and split-brain recovery tested and written down.
-- **A platform that looks after itself.** 11 Jenkins agents that restart on their own, with Jenkins and SonarQube locked behind Nginx.
-- **Standards people follow.** One repository structure for every product, a containerized development guide, and a design for encrypted secrets.
-
-**Next:** one installer for every product, driven by a single site file, with a setup guide that fits on one page.
-
 ## Open source
 
-<a href="https://github.com/Krishna7031/airgap-docker">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Krishna7031/airgap-docker/main/docs/assets/logo-dark.svg">
-    <img src="https://raw.githubusercontent.com/Krishna7031/airgap-docker/main/docs/assets/logo.svg" width="460" alt="airgap-docker">
-  </picture>
-</a>
+### [airgap-docker](https://github.com/Krishna7031/airgap-docker) &nbsp;[![tests](https://github.com/Krishna7031/airgap-docker/actions/workflows/test.yml/badge.svg)](https://github.com/Krishna7031/airgap-docker/actions/workflows/test.yml)
+I built this for anyone who has to install Docker on an Ubuntu server with no internet. You get one verified bundle, with checksums on every file, GPG-signed releases, reproducible archives and automatic rollback. It has 54 unit tests, and CI runs a real install with the network switched off.
 
-Install Docker CE on an offline Ubuntu server with one verified bundle and one command. Every file is checksummed, releases are GPG-signed, and a failed install rolls back.
+```bash
+make bundle          # on a machine with internet
+sudo ./install.sh    # on the server without it
+```
 
-[![tests](https://github.com/Krishna7031/airgap-docker/actions/workflows/test.yml/badge.svg)](https://github.com/Krishna7031/airgap-docker/actions/workflows/test.yml)
-[![release](https://img.shields.io/github/v/release/Krishna7031/airgap-docker?label=release&color=0d9488)](https://github.com/Krishna7031/airgap-docker/releases)
+### [generalscaler-operator](https://github.com/Krishna7031/generalscaler-operator)
+A Kubernetes operator in Python that scales Deployments on Prometheus, Redis or Pub/Sub metrics. It can cap replicas to an hourly budget, and uses cooldowns and rate limits to prevent sudden swings.
 
-**[generalscaler-operator](https://github.com/Krishna7031/generalscaler-operator)** · A Kubernetes operator in Python that scales Deployments on Prometheus, Redis or Pub/Sub metrics.
+## What I'm working on now
+
+- **One installer for every product.** A single site file replaces the per-product scripts. Target: about 200 install questions down to 25, and a one-page installation guide.
+- **Shift-left delivery.** A design that gives developers security feedback in about 15 minutes, before code is merged, with checks a branch can't switch off.
 
 ## Writing
 
-<a href="https://www.linkedin.com/in/sai-krishna70310/recent-activity/articles/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/newsletter-dark.svg">
-    <img src="assets/newsletter-light.svg" width="100%" alt="DevOps Unplugged, my LinkedIn newsletter on real infrastructure work">
-  </picture>
-</a>
+I write **[DevOps Unplugged](https://www.linkedin.com/in/sai-krishna70310/recent-activity/articles/)**, a LinkedIn newsletter about real infrastructure work, including the parts that broke. *PostgreSQL High Availability, Part I* is a good place to start.
 
-**Start with:** *PostgreSQL High Availability, Part I.* I built a two-node cluster, broke it on purpose, and learned why a standby database alone isn't enough.
+## Say hello
 
-## Toolkit
-
-| Area | Tools |
-|---|---|
-| **Security** | Trivy · SonarQube · OWASP ZAP · Gitleaks |
-| **Delivery** | Jenkins · GitHub Actions · Argo CD · Bash · Python · Groovy |
-| **Containers** | Docker · BuildKit · Compose · Kubernetes · Helm |
-| **Infrastructure** | Linux · Nginx · Proxmox · AWS · GCP · Terraform · Ansible |
-| **Data and monitoring** | PostgreSQL · Prometheus · Grafana |
-
-<p align="center">
-  <br>
-  <b>Shipping somewhere the internet doesn't reach?</b><br>
-  <a href="https://www.linkedin.com/in/sai-krishna70310">Let's talk</a>
-</p>
+If you're shipping software to places the internet can't reach, or just stuck on a stubborn pipeline, I'd be glad to compare notes. Find me on **[LinkedIn](https://www.linkedin.com/in/sai-krishna70310)** or at **[krishna70310@gmail.com](mailto:krishna70310@gmail.com)**.
