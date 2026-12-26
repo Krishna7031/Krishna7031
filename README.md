@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://krishna7031.github.io">Portfolio</a> &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/sai-krishna70310">LinkedIn</a> &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/sai-krishna70310/recent-activity/articles/">Newsletter</a> &nbsp;·&nbsp;
   <a href="mailto:krishna70310@gmail.com">Email</a>
